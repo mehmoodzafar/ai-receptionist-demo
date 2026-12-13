@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Receptionist for a Home Services Business (working demo)</title>
+<meta name="description" content="Working demo: a WhatsApp receptionist answers from the business's own info, never makes up a price, books visits and hands off to a person. Sample HVAC business, test data.">
+<link rel="stylesheet" href="style.css">
+<style>
+.alert{border:1px solid #f3c9c5;background:#fff7f6;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.alert .tpl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.note{font-size:12.5px;color:var(--mute)}
+.facts{border-collapse:collapse;width:100%;font-size:13px}
+.facts td,.facts th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+.mode{font-size:13px;margin:10px 0 6px}
+#keyform{display:flex;gap:6px}
+#keyform input{flex:1;min-width:0;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+details.ai{margin-top:8px;font-size:13px}
+details.ai summary{cursor:pointer;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>WhatsApp Receptionist: answers, books visits, hands off to a person</h1>
+    <p>Working demo. Sample business (Bluebird Heating &amp; Air, Phoenix), test data. Built solo by Mehmood Zafar.</p>
+  </div>
+  <span class="badge">Sample business, test data</span>
+  <div class="links"><a class="btn" href="https://github.com/mehmoodzafar/ai-receptionist-demo" target="_blank" rel="noopener">Code on GitHub</a></div>
+</div></header>
+
+<main>
+<ul class="steps">
+  <li><b>1</b> Customer asks anything, any wording</li>
+  <li><b>2</b> Answers only from the business info</li>
+  <li><b>3</b> Never makes up a price</li>
+  <li><b>4</b> Books a visit (time, ZIP, problem)</li>
+  <li><b>5</b> Owner gets a WhatsApp alert</li>
+</ul>
+
+<div class="grid three">
+  <section class="card">
+    <h2>Try it</h2>
+    <p class="note" style="margin-top:0">Type in the chat like a customer, or press a button. Each button starts a new chat.</p>
+    <div class="try" style="flex-direction:column">
+      <button class="btn primary" id="t-book">&#9654; Book a visit (full run)</button>
+      <button class="btn" id="t-two">Two questions in one message</button>
+      <button class="btn" id="t-price">Ask a price it should not guess</button>
+      <button class="btn" id="t-unknown">Ask something not in its notes</button>
+      <button class="btn" id="t-emerg">Emergency: AC stopped</button>
+      <button class="btn" id="t-human">Ask for a real person</button>
+      <button class="btn warn" id="t-guard">Price guard test (fake AI reply)</button>
+      <button class="btn warn" id="t-forged">Send a forged webhook</button>
+      <button class="btn" id="t-new">New chat (type it yourself)</button>
+    </div>
+    <p class="mode" id="mode"></p>
+    <details class="ai"><summary>AI mode with your own Gemini key</summary>
+      <p class="note">Optional. The key stays in this browser tab and is sent only to Google. Nothing is saved. Without a key the page uses no-AI mode.</p>
+      <form id="keyform"><input id="key" type="password" placeholder="Gemini API key" autocomplete="off"><button class="btn">Use</button></form>
+    </details>
+  </section>
+
+  <section>
+    <div class="phone">
+      <div class="bar"><div class="av">BB</div><div><b>Bluebird Heating &amp; Air</b><span>WhatsApp Business (Cloud API)</span></div></div>
+      <div id="chat"></div>
+      <form id="composer"><input id="msg" placeholder="Type a message" autocomplete="off"><button>Send</button></form>
+    </div>
+  </section>
+
+  <section class="card side">
+    <div class="tabs">
+      <button data-pane="p-facts" class="on">Business info</button>
+      <button data-pane="p-book">Bookings</button>
+      <button data-pane="p-alert">Owner alerts</button>
+      <button data-pane="p-log">Server log</button>
+    </div>
+    <div class="pane on" id="p-facts"><p class="note" style="margin-top:0">The receptionist may only say what is in this table. A new business = a new copy of this file.</p><div class="scroll"><table class="facts" id="facts"></table></div></div>
+    <div class="pane" id="p-book"><div class="scroll"><table class="sheet" id="bookings"><tr><td class="empty">No bookings yet. Press Book a visit.</td></tr></table></div><p class="note">Numbers are sample (555) numbers.</p></div>
+    <div class="pane" id="p-alert"><div id="alerts"><div class="empty">No alerts yet.</div></div></div>
+    <div class="pane" id="p-log"><div id="log"></div></div>
+  </section>
+</div>
+
+<div class="honest card">
+  <h3>What runs here, and what is swapped</h3>
+  The page runs the same <code>flow.js</code>, <code>brain.js</code> and <code>business.json</code> a Node.js webhook server would run. Bookings, hand-offs and the price check are decided in code, not by a model.
+  <ul>
+    <li><b>No-AI mode (default here):</b> the message is split into questions and each one is matched to the business info by keywords. Replies use the business's own wording. If nothing matches, it hands off instead of guessing.</li>
+    <li><b>AI mode:</b> Gemini writes the reply from the same business info and returns JSON (reply + action). Every dollar amount in the reply is checked against the business info; an unknown price is blocked and the chat is handed to a person. A public page cannot hide an API key, so AI mode needs a small server or your own key.</li>
+    <li><b>Swapped for the browser:</b> WhatsApp sends are shown as the exact JSON a server POSTs to the Graph API. Bookings are an in-page table (a real setup writes to Google Calendar or a CRM).</li>
+    <li><b>Not done yet:</b> no paying client, and this page has not been run against a live WhatsApp number.</li>
+  </ul>
+</div>
+</main>
+<footer>Built with Node.js-style ES modules, WhatsApp Cloud API message formats and Gemini (optional). No libraries.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

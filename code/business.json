@@ -1,0 +1,209 @@
+{
+  "name": "Bluebird Heating & Air",
+  "city": "Phoenix, AZ",
+  "timeZone": "America/Phoenix",
+  "ownerName": "Mike",
+  "ownerPhone": "15550100100",
+  "serviceZips": [
+    "85003",
+    "85004",
+    "85006",
+    "85008",
+    "85012",
+    "85013",
+    "85014",
+    "85016",
+    "85018",
+    "85020",
+    "85251",
+    "85257",
+    "85281",
+    "85282",
+    "85201",
+    "85203"
+  ],
+  "slots": [
+    "8-11 AM",
+    "11 AM-2 PM",
+    "2-5 PM"
+  ],
+  "templates": {
+    "booking_alert": {
+      "lang": "en_US",
+      "text": "New booking: {{1}}, {{2}}, ZIP {{3}}. Problem: {{4}}. WhatsApp: {{5}}."
+    },
+    "handoff_alert": {
+      "lang": "en_US",
+      "text": "A customer wants a person: {{1}} (WhatsApp {{2}}). Last message: \"{{3}}\". Please reply within 15 minutes."
+    }
+  },
+  "facts": [
+    {
+      "id": "hours",
+      "q": "Opening hours",
+      "keys": [
+        "hours",
+        "open",
+        "close",
+        "closed",
+        "opening",
+        "time",
+        "sunday",
+        "saturday",
+        "weekend",
+        "today"
+      ],
+      "a": "We're open Monday to Friday 7 AM to 7 PM and Saturday 8 AM to 2 PM. Closed Sunday, but we take emergency calls 24/7."
+    },
+    {
+      "id": "area",
+      "q": "Service area",
+      "keys": [
+        "area",
+        "zip",
+        "come",
+        "serve",
+        "service",
+        "cover",
+        "phoenix",
+        "tempe",
+        "scottsdale",
+        "mesa",
+        "location",
+        "where"
+      ],
+      "a": "We serve Phoenix, Tempe, Scottsdale and Mesa. Send your ZIP code and I'll check it for you."
+    },
+    {
+      "id": "diag",
+      "q": "Diagnostic visit price",
+      "keys": [
+        "price",
+        "cost",
+        "much",
+        "charge",
+        "fee",
+        "diagnostic",
+        "repair",
+        "fix",
+        "visit",
+        "trip",
+        "service call"
+      ],
+      "a": "A diagnostic visit is $89. If you go ahead with the repair, the $89 is taken off the bill."
+    },
+    {
+      "id": "tuneup",
+      "q": "Tune-up prices",
+      "keys": [
+        "tune",
+        "tuneup",
+        "tune-up",
+        "maintenance",
+        "service"
+      ],
+      "a": "AC tune-up is $129 and furnace tune-up is $119. Our maintenance plan is $19 a month: 2 tune-ups a year, 15% off repairs and priority booking."
+    },
+    {
+      "id": "install",
+      "q": "New system price",
+      "keys": [
+        "new",
+        "install",
+        "installation",
+        "replace",
+        "replacement",
+        "unit",
+        "system",
+        "quote",
+        "estimate",
+        "heat pump"
+      ],
+      "a": "New systems are priced after a free in-home estimate, because the right size depends on your home. I won't guess a number. Want me to book the free estimate?"
+    },
+    {
+      "id": "emergency",
+      "q": "Emergency service",
+      "keys": [
+        "emergency",
+        "urgent",
+        "not cooling",
+        "no ac",
+        "no a/c",
+        "no heat",
+        "not working",
+        "broken",
+        "stopped",
+        "leak",
+        "leaking",
+        "hot inside",
+        "asap"
+      ],
+      "a": "Sorry to hear that! We take emergency calls 24/7. After-hours visits have a $149 fee. During open hours it's the normal $89 diagnostic. I can book the first free time for you now."
+    },
+    {
+      "id": "finance",
+      "q": "Financing",
+      "keys": [
+        "finance",
+        "financing",
+        "payment plan",
+        "monthly",
+        "credit",
+        "pay over"
+      ],
+      "a": "We offer 0% financing for 12 months on new systems, with approved credit."
+    },
+    {
+      "id": "pay",
+      "q": "Payment methods",
+      "keys": [
+        "pay",
+        "payment",
+        "card",
+        "cash",
+        "check",
+        "venmo",
+        "zelle"
+      ],
+      "a": "We take card, cash and check."
+    },
+    {
+      "id": "brands",
+      "q": "Brands",
+      "keys": [
+        "brand",
+        "brands",
+        "carrier",
+        "trane",
+        "lennox",
+        "goodman",
+        "rheem",
+        "make"
+      ],
+      "a": "We repair Carrier, Trane, Lennox and Goodman. We install Carrier and Goodman."
+    },
+    {
+      "id": "warranty",
+      "q": "Warranty",
+      "keys": [
+        "warranty",
+        "guarantee",
+        "guaranteed"
+      ],
+      "a": "Repairs come with a 1-year labor warranty. Parts follow the maker's warranty."
+    },
+    {
+      "id": "license",
+      "q": "Licensed and insured",
+      "keys": [
+        "license",
+        "licensed",
+        "insured",
+        "insurance",
+        "certified"
+      ],
+      "a": "Yes, all our techs are licensed and insured."
+    }
+  ]
+}
